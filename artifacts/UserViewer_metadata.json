@@ -1,0 +1,107 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_dataContractAddress",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "dataContract",
+				"outputs": [
+					{
+						"internalType": "contract OliveData",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_lotId",
+						"type": "uint256"
+					}
+				],
+				"name": "getFullLotDetails",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "farmerName",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "quantity",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "isReady",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"UserViewer.sol": "UserViewer"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"OliveData.sol": {
+			"keccak256": "0xbe2ceec62ebba80c579e2ff3409c8a21b3e10c689e3ff5a3842eef644e611629",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://81fa60220af96a20c06f7932d45e2cadcc95c15a7ab671d49f20f1e860b0a98c",
+				"dweb:/ipfs/QmV4JGfBtjvFgd31kCQhmxjurj5d7WwJz1Cdoy3X4sNed4"
+			]
+		},
+		"UserViewer.sol": {
+			"keccak256": "0x4ddd2b85df86c8ef4fddb128282daef581cf9668ad01c2a651ff8caba81eb94c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0822978e77880e9bad9276bd6d7e8b5079dfc853cbc5263d2250ee2fc62c07e7",
+				"dweb:/ipfs/QmYrmU2M2vTdgWn8mUXTMYrn4d2yXJDrSA9ESNSSt789mC"
+			]
+		}
+	},
+	"version": 1
+}

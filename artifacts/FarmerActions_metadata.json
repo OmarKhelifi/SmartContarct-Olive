@@ -1,0 +1,96 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_dataContractAddress",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_farmerName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "_harvestDate",
+						"type": "string"
+					}
+				],
+				"name": "createLot",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "dataContract",
+				"outputs": [
+					{
+						"internalType": "contract OliveData",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"FarmerActions.sol": "FarmerActions"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"FarmerActions.sol": {
+			"keccak256": "0x6c9fd3267d4017fe530ce3704963820f16089cbc3550ec69d5347f9f8498c0c0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b7739ab4d87d7a594fe9c5f5e46974d65497cddf1399cc3ca6fc95800f3280cd",
+				"dweb:/ipfs/QmeJdLKnUHhpWjGvv9CPzv8UvTynjvZjnRicbo7AXhJgcJ"
+			]
+		},
+		"OliveData.sol": {
+			"keccak256": "0xfb03c945fb18b5967b7850fb5e5c38aad045aab30bf37e7937a4eb6749d22613",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f5ef9893434e70006993135b3766be3e877b1ce68e7b52b5f8071145eb137f99",
+				"dweb:/ipfs/QmcffuzBdzUDdDeEfojEjkEzYUEp2vKoB92YPYjQ29HDyr"
+			]
+		}
+	},
+	"version": 1
+}

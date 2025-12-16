@@ -1,0 +1,217 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_dataContractAddress",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_lotId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "_description",
+						"type": "string"
+					}
+				],
+				"name": "addStep",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_farmerName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "_harvestDate",
+						"type": "string"
+					}
+				],
+				"name": "createLot",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "dataContract",
+				"outputs": [
+					{
+						"internalType": "contract OliveData",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_lotId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_quantity",
+						"type": "uint256"
+					}
+				],
+				"name": "extractOil",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_lotId",
+						"type": "uint256"
+					}
+				],
+				"name": "getLotDetails",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "farmerName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "harvestDate",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "oilQuantity",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "isExtracted",
+						"type": "bool"
+					},
+					{
+						"internalType": "address",
+						"name": "extractor",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "extractionDate",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_lotId",
+						"type": "uint256"
+					}
+				],
+				"name": "getLotHistory",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "description",
+								"type": "string"
+							},
+							{
+								"internalType": "uint256",
+								"name": "timestamp",
+								"type": "uint256"
+							},
+							{
+								"internalType": "address",
+								"name": "responsible",
+								"type": "address"
+							}
+						],
+						"internalType": "struct OliveData.Step[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"OliveController.sol": "OliveController"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"OliveController.sol": {
+			"keccak256": "0x361c4259b70c7c9fbf6486985f446d7af3dd26a5e3e4e1648e5dc3aa90dd9b6f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://3aa49e005c4d84b5d1b88c7249c163f640d8864e8bfc95c1f6e4140dcb41771d",
+				"dweb:/ipfs/QmSkdeqMFNQMuFNvCH8dgKL6zVf8ZsEPoVBRhcEAjzqp3h"
+			]
+		},
+		"OliveData.sol": {
+			"keccak256": "0x7ce45dbacb19092143ed47d78393485d9fce83d7c7e9e67ab7ee3fcace50657e",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0b4a63ae9076219dc3922d8bc54dd6dd934a14281729f0dd490cf371718ce2d9",
+				"dweb:/ipfs/QmTbhjTNPyyyZnwnrxNhpdCgatHn8kxkcEk4YsG94PAXSG"
+			]
+		}
+	},
+	"version": 1
+}
