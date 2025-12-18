@@ -20,15 +20,15 @@
 						"type": "uint256"
 					},
 					{
-						"indexed": false,
-						"internalType": "string",
-						"name": "farmerName",
-						"type": "string"
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
 					},
 					{
 						"indexed": false,
 						"internalType": "string",
-						"name": "harvestDate",
+						"name": "farmerName",
 						"type": "string"
 					}
 				],
@@ -151,6 +151,11 @@
 						"internalType": "string",
 						"name": "_harvestDate",
 						"type": "string"
+					},
+					{
+						"internalType": "address",
+						"name": "_owner",
+						"type": "address"
 					}
 				],
 				"name": "createLotInStorage",
@@ -227,6 +232,11 @@
 						"internalType": "uint256",
 						"name": "id",
 						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "lotOwner",
+						"type": "address"
 					},
 					{
 						"internalType": "string",
@@ -327,11 +337,11 @@
 	},
 	"sources": {
 		"OliveData.sol": {
-			"keccak256": "0xbe2ceec62ebba80c579e2ff3409c8a21b3e10c689e3ff5a3842eef644e611629",
+			"keccak256": "0xb064f4e98c069777f6319f61803e4bb8c2972837d48a0cefc5a862b6415737c5",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://81fa60220af96a20c06f7932d45e2cadcc95c15a7ab671d49f20f1e860b0a98c",
-				"dweb:/ipfs/QmV4JGfBtjvFgd31kCQhmxjurj5d7WwJz1Cdoy3X4sNed4"
+				"bzz-raw://71b4ecdc215a7f9a6c88e312f3c3e810aecb079314a41b06014932611e48238b",
+				"dweb:/ipfs/QmdYDrMYXP9XazYxZjYDEHLndYCkmDBoQRo4o5tN8dh19p"
 			]
 		}
 	},

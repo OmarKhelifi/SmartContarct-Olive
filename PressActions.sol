@@ -13,14 +13,25 @@ contract PressActions {
 
     // --- 1. Create Lot (The Press can now create lots too) ---
     function createLot(string memory _farmerName, string memory _harvestDate) public {
-        // You can add "Press specific" logic here if needed
-        dataContract.createLotInStorage(_farmerName, _harvestDate);
+        // UPDATE: We pass 'msg.sender' as the 3rd argument (the owner of this lot)
+        dataContract.createLotInStorage(_farmerName, _harvestDate, msg.sender);
     }
 
     // --- 2. Add Step (e.g., "Washing", "Grinding") ---
     function addStep(uint256 _lotId, string memory _description) public {
-        // Validation: Check if lot exists
-        (uint256 id, , , , bool isExtracted, , ) = dataContract.lots(_lotId);
+        // UPDATE: The tuple structure changed because 'lotOwner' was added to OliveData.
+        // New Order: (id, lotOwner, farmerName, harvestDate, oilQuantity, isExtracted, extractor, extractionDate)
+        
+        (
+            uint256 id, 
+            , // lotOwner (skip)
+            , // farmerName (skip)
+            , // harvestDate (skip)
+            , // oilQuantity (skip)
+            bool isExtracted, 
+            , // extractor (skip)
+              // extractionDate (skip)
+        ) = dataContract.lots(_lotId);
         
         require(id != 0, "Error: Lot ID does not exist.");
         require(!isExtracted, "Error: Cannot add steps after extraction.");
@@ -31,8 +42,17 @@ contract PressActions {
 
     // --- 3. Extract Oil (The core role of the Press) ---
     function extractOil(uint256 _lotId, uint256 _quantity) public {
-        // Validation
-        (uint256 id, , , , bool isExtracted, , ) = dataContract.lots(_lotId);
+        // UPDATE: Corrected tuple mapping here as well
+        (
+            uint256 id, 
+            , // lotOwner
+            , // farmerName
+            , // harvestDate
+            , // oilQuantity
+            bool isExtracted, 
+            , // extractor
+              // extractionDate
+        ) = dataContract.lots(_lotId);
 
         require(id != 0, "Error: Lot ID does not exist.");
         require(!isExtracted, "Error: Oil already extracted.");

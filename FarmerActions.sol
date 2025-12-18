@@ -10,11 +10,31 @@ contract FarmerActions {
         dataContract = OliveData(_dataContractAddress);
     }
 
+    // --- Write ---
     function createLot(string memory _farmerName, string memory _harvestDate) public {
-        // You can add logic here: e.g., require(msg.sender == registeredFarmer)
-        dataContract.createLotInStorage(_farmerName, _harvestDate);
+        // We now pass 'msg.sender' so OliveData knows YOU created this lot
+        dataContract.createLotInStorage(_farmerName, _harvestDate, msg.sender);
     }
 
-    // Farmers might also add steps like "Transporting to Press"
-    // function addStep(...) public { ... }
+    // --- Read ---
+    function getLotOilDetails(uint256 _lotId) public view returns (uint256 quantity, bool isExtracted) {
+        // The mapping structure in OliveData has changed due to the new struct field.
+        // Order: (id, lotOwner, farmerName, harvestDate, oilQuantity, isExtracted, extractor, extractionDate)
+        
+        (
+            , // id
+            address owner, // <--- Retrieve the owner
+            , // farmerName
+            , // harvestDate
+            uint256 lotQuantity, 
+            bool lotIsExtracted, 
+            , // extractor
+              // extractionDate
+        ) = dataContract.lots(_lotId);
+
+        // CHECK: Is the person calling this function the same person who created the lot?
+        require(owner == msg.sender, "Access Denied: You did not create this lot.");
+
+        return (lotQuantity, lotIsExtracted);
+    }
 }

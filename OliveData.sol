@@ -11,6 +11,7 @@ contract OliveData {
 
     struct Lot {
         uint256 id;
+        address lotOwner; // <--- NEW: Stores the wallet address of the creator
         string farmerName;
         string harvestDate;
         Step[] history;
@@ -23,23 +24,20 @@ contract OliveData {
     // --- State Variables ---
     mapping(uint256 => Lot) public lots;
     uint256 public lotCounter;
-
-    // Mapping to store multiple authorized contracts (Farmer, Press, etc.)
     mapping(address => bool) public authorizedControllers;
     address public owner;
 
-    // --- Events (These must be defined here!) ---
-    event LotCreated(uint256 indexed lotId, string farmerName, string harvestDate);
-    event StepAdded(uint256 indexed lotId, string description, address responsible); // <--- This was missing
+    // --- Events ---
+    event LotCreated(uint256 indexed lotId, address indexed owner, string farmerName); // Updated event
+    event StepAdded(uint256 indexed lotId, string description, address responsible);
     event OilExtracted(uint256 indexed lotId, uint256 quantity, address responsible);
 
     constructor() {
         owner = msg.sender;
     }
 
-    // --- Access Control ---
     modifier onlyController() {
-        require(authorizedControllers[msg.sender], "Access Denied: Not an authorized contract");
+        require(authorizedControllers[msg.sender], "Access Denied");
         _;
     }
 
@@ -48,23 +46,25 @@ contract OliveData {
         _;
     }
 
-    // Function to authorize a new role contract (Farmer, Press, etc.)
     function addController(address _contractAddress) external onlyOwner {
         authorizedControllers[_contractAddress] = true;
     }
 
-    // --- Storage Setters (Callable by FarmerActions or PressActions) ---
+    // --- Storage Setters ---
     
-    function createLotInStorage(string memory _farmerName, string memory _harvestDate) external onlyController returns (uint256) {
+    // UPDATED: Now accepts '_owner' address
+    function createLotInStorage(string memory _farmerName, string memory _harvestDate, address _owner) external onlyController returns (uint256) {
         lotCounter++;
         uint256 newLotId = lotCounter;
         Lot storage newLot = lots[newLotId];
+        
         newLot.id = newLotId;
+        newLot.lotOwner = _owner; // <--- Save the creator's address
         newLot.farmerName = _farmerName;
         newLot.harvestDate = _harvestDate;
         newLot.isExtracted = false;
 
-        emit LotCreated(newLotId, _farmerName, _harvestDate);
+        emit LotCreated(newLotId, _owner, _farmerName);
         return newLotId;
     }
 
@@ -75,7 +75,6 @@ contract OliveData {
             responsible: _responsible
         });
         lots[_lotId].history.push(newStep);
-        
         emit StepAdded(_lotId, _description, _responsible);
     }
 
@@ -85,11 +84,9 @@ contract OliveData {
         lot.isExtracted = true;
         lot.extractor = _extractor;
         lot.extractionDate = block.timestamp;
-        
         emit OilExtracted(_lotId, _quantity, _extractor);
     }
 
-    // --- View Helpers ---
     function getLotHistory(uint256 _lotId) external view returns (Step[] memory) {
         return lots[_lotId].history;
     }

@@ -10,22 +10,29 @@ contract UserViewer {
         dataContract = OliveData(_dataContractAddress);
     }
 
-function getFullLotDetails(uint256 _lotId) public view returns (
-        string memory farmerName,
-        uint256 quantity,
-        bool isReady
+    // Updated function to return Farmer Name and Steps History
+    function getFullLotDetails(uint256 _lotId) public view returns (
+        string memory farmerName, 
+        OliveData.Step[] memory steps
     ) {
-        // Corrected Mapping:
-        // 1. (skip id)
-        // 2. farmerName
-        // 3. (skip harvestDate)
-        // 4. quantity  <-- This comes immediately after harvestDate (history is skipped)
-        // 5. isReady
-        // 6. (skip extractor)
-        // 7. (skip extractionDate)
+        // 1. Get the Farmer Name from the 'lots' mapping
+        // Structure: (id, lotOwner, farmerName, harvestDate, oilQuantity, isExtracted, extractor, extractionDate)
+        // We only care about the 3rd item: farmerName
         
-        ( , farmerName, , quantity, isReady, , ) = dataContract.lots(_lotId);
+        (
+            ,             // 1. id (skip)
+            ,             // 2. lotOwner (skip)
+            farmerName,   // 3. farmerName <--- KEEP THIS
+            ,             // 4. harvestDate (skip)
+            ,             // 5. oilQuantity (skip)
+            ,             // 6. isExtracted (skip)
+            ,             // 7. extractor (skip)
+                          // 8. extractionDate (skip)
+        ) = dataContract.lots(_lotId);
         
-        return (farmerName, quantity, isReady);
+        // 2. Get the History Array using the helper function
+        steps = dataContract.getLotHistory(_lotId);
+
+        return (farmerName, steps);
     }
 }

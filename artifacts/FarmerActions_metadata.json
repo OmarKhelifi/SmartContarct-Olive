@@ -46,6 +46,30 @@
 				],
 				"stateMutability": "view",
 				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_lotId",
+						"type": "uint256"
+					}
+				],
+				"name": "getLotOilDetails",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "quantity",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "isExtracted",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
 			}
 		],
 		"devdoc": {
@@ -76,19 +100,19 @@
 	},
 	"sources": {
 		"FarmerActions.sol": {
-			"keccak256": "0x6c9fd3267d4017fe530ce3704963820f16089cbc3550ec69d5347f9f8498c0c0",
+			"keccak256": "0x16dd5e6435d63297706bd6fff2b325c908150ecc65dd3cf56c992ce6d0381f6f",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://b7739ab4d87d7a594fe9c5f5e46974d65497cddf1399cc3ca6fc95800f3280cd",
-				"dweb:/ipfs/QmeJdLKnUHhpWjGvv9CPzv8UvTynjvZjnRicbo7AXhJgcJ"
+				"bzz-raw://547ffae25d7f693e3619fe9e805d9a29ca811cc731f0afe2f3ccdce35102ff27",
+				"dweb:/ipfs/QmQBPTDNCpk1ZJavkgniCEJ9vsdr7qd4diHc1rLtLVbBxh"
 			]
 		},
 		"OliveData.sol": {
-			"keccak256": "0xfb03c945fb18b5967b7850fb5e5c38aad045aab30bf37e7937a4eb6749d22613",
+			"keccak256": "0xb064f4e98c069777f6319f61803e4bb8c2972837d48a0cefc5a862b6415737c5",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://f5ef9893434e70006993135b3766be3e877b1ce68e7b52b5f8071145eb137f99",
-				"dweb:/ipfs/QmcffuzBdzUDdDeEfojEjkEzYUEp2vKoB92YPYjQ29HDyr"
+				"bzz-raw://71b4ecdc215a7f9a6c88e312f3c3e810aecb079314a41b06014932611e48238b",
+				"dweb:/ipfs/QmdYDrMYXP9XazYxZjYDEHLndYCkmDBoQRo4o5tN8dh19p"
 			]
 		}
 	},
